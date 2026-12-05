@@ -120,7 +120,6 @@ export default function App() {
       <Modals
         modal={modal}
         onClose={() => setModal(null)}
-        onOpenDownload={() => setModal({ type: 'download' })}
       />
     </div>
   );

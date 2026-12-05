@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { DOWNLOAD_URL } from '../constants';
 
 export type NavSectionId = 'hero' | 'features' | 'screenshots' | 'pricing' | 'support' | 'contact';
 
@@ -86,14 +87,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Primary Red Download CTA */}
-          <button
-            type="button"
-            onClick={onOpenDownload}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white ribbon-banner-red hover:brightness-110 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+          <a
+            href={DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white ribbon-banner-red hover:brightness-110 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
           >
             <span>تحميل التطبيق</span>
             <Download className="w-4 h-4 stroke-[2.5]" />
-          </button>
+          </a>
 
           {/* Mobile Drawer Trigger */}
           <button
@@ -129,17 +131,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenDownload();
-              }}
-              className="mt-2 w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-white ribbon-banner-red cursor-pointer"
+            <a
+              href={DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-white ribbon-banner-red"
             >
               <span>تحميل التطبيق</span>
               <Download className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       )}

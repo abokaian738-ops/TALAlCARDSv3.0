@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Check,
   CheckCircle2,
   Download,
   Globe,
@@ -9,17 +8,16 @@ import {
   QrCode,
   Send,
   ShieldCheck,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { BrandLogoMark } from './BrandLogo';
-import type { ScreenshotItem } from './ScreenshotsCarousel';
+import { DOWNLOAD_URL } from '../constants';
+import type { ScreenId, ScreenshotItem } from './ScreenshotsCarousel';
 
 export type ActiveModalType =
   | null
   | { type: 'download' }
   | { type: 'qr' }
-  | { type: 'pricing' }
   | { type: 'support' }
   | { type: 'contact' }
   | { type: 'screenshot'; screen: ScreenshotItem };
@@ -27,14 +25,9 @@ export type ActiveModalType =
 interface ModalsProps {
   modal: ActiveModalType;
   onClose: () => void;
-  onOpenDownload: () => void;
 }
 
-export const Modals: React.FC<ModalsProps> = ({ modal, onClose, onOpenDownload }) => {
-  const [downloading, setDownloading] = useState(false);
-  const [downloadProgress, setDownloadProgress] = useState(0);
-  const [downloadComplete, setDownloadComplete] = useState(false);
-
+export const Modals: React.FC<ModalsProps> = ({ modal, onClose }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
@@ -42,28 +35,9 @@ export const Modals: React.FC<ModalsProps> = ({ modal, onClose, onOpenDownload }
   const [formSent, setFormSent] = useState(false);
 
   useEffect(() => {
-    setDownloading(false);
-    setDownloadProgress(0);
-    setDownloadComplete(false);
     setFormError('');
     setFormSent(false);
   }, [modal]);
-
-  useEffect(() => {
-    if (!downloading) return;
-    const timer = window.setInterval(() => {
-      setDownloadProgress((prev) => {
-        if (prev >= 100) {
-          window.clearInterval(timer);
-          setDownloading(false);
-          setDownloadComplete(true);
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 150);
-    return () => window.clearInterval(timer);
-  }, [downloading]);
 
   if (!modal) return null;
 
@@ -99,7 +73,6 @@ export const Modals: React.FC<ModalsProps> = ({ modal, onClose, onOpenDownload }
             <h2 className="text-sm sm:text-lg font-extrabold truncate">
               {modal.type === 'download' && 'تحميل تطبيق ABOTALAL CARDS'}
               {modal.type === 'qr' && 'امسح رمز الاستجابة السريعة'}
-              {modal.type === 'pricing' && 'الأسعار والباقات'}
               {modal.type === 'support' && 'الدعم الفني والمساعدة'}
               {modal.type === 'contact' && 'تواصل معنا'}
               {modal.type === 'screenshot' && modal.screen.title}
@@ -131,43 +104,18 @@ export const Modals: React.FC<ModalsProps> = ({ modal, onClose, onOpenDownload }
                 <ShieldCheck className="w-8 h-8 text-emerald-500 shrink-0" />
               </div>
 
-              {!downloading && !downloadComplete && (
-                <button
-                  type="button"
-                  onClick={() => setDownloading(true)}
-                  className="w-full py-3.5 px-6 rounded-xl ribbon-banner-red text-white font-extrabold flex items-center justify-center gap-2.5 hover:brightness-110 transition-all cursor-pointer"
-                >
-                  <Download className="w-5 h-5" />
-                  <span>بدء التحميل المباشر (APK)</span>
-                </button>
-              )}
-
-              {downloading && (
-                <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-bold">
-                    <span>جاري تجهيز الحزمة...</span>
-                    <span className="tabular-nums">{downloadProgress}%</span>
-                  </div>
-                  <div className="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-l from-[#0052CC] to-[#E11D2E] transition-all duration-150"
-                      style={{ width: `${downloadProgress}%` }}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {downloadComplete && (
-                <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 flex items-center gap-3 text-emerald-800 dark:text-emerald-200">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-500 shrink-0" />
-                  <div className="text-xs sm:text-sm font-bold">
-                    اكتمل تجهيز ملف التثبيت بنجاح! يمكنك التثبيت على هاتفك الأندرويد مباشرة.
-                  </div>
-                </div>
-              )}
+              <a
+                href={DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-6 rounded-xl ribbon-banner-red text-white font-extrabold flex items-center justify-center gap-2.5 hover:brightness-110 transition-all"
+              >
+                <Download className="w-5 h-5" />
+                <span>الانتقال لرابط التحميل الرسمي</span>
+              </a>
 
               <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-1">
-                خطوات التثبيت: افتح ملف الـ APK بعد التحميل، واسمح بالتثبيت من المصادر الموثوقة إذا طُلب منك ذلك، ثم سجل الدخول لراوتر MikroTik عبر IP أو Domain.
+                سيتم توجيهك إلى قناة تيليجرام الرسمية لتحميل أحدث نسخة من التطبيق مباشرة وتثبيتها على هاتفك الأندرويد.
               </div>
             </div>
           )}
@@ -180,52 +128,15 @@ export const Modals: React.FC<ModalsProps> = ({ modal, onClose, onOpenDownload }
               <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                 وجّه كاميرا هاتفك لمسح الرمز وتحميل تطبيق ABOTALAL CARDS مباشرة
               </p>
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="px-6 py-2.5 rounded-xl ribbon-banner-red text-white font-bold text-sm cursor-pointer"
+              <a
+                href={DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-2.5 rounded-xl ribbon-banner-red text-white font-bold text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all"
               >
-                أو اضغط للتحميل المباشر
-              </button>
-            </div>
-          )}
-
-          {modal.type === 'pricing' && (
-            <div className="space-y-4">
-              <div className="rounded-2xl border-2 border-[#0052CC] dark:border-sky-500 bg-blue-50/60 dark:bg-sky-950/30 p-5 text-center">
-                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0047AB] dark:text-sky-300 mb-1">
-                  <Sparkles className="w-4 h-4" />
-                  <span>النسخة الكاملة</span>
-                </div>
-                <div className="text-3xl font-black text-slate-900 dark:text-white">
-                  مجاني بالكامل
-                </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                  بدون اشتراكات شهرية أو رسوم مخفية لجميع أصحاب الشبكات
-                </p>
-              </div>
-              <ul className="space-y-2.5 text-sm font-bold text-slate-700 dark:text-slate-200">
-                {[
-                  'إدارة غير محدودة لراوترات MikroTik (v6 & v7)',
-                  'نظام اليوزر منجر والهوتسبوت بالكامل',
-                  'مراقبة حية للمستخدمين النشطين والمنافذ',
-                  'دعم فني متواصل وتحديثات دورية مجانية',
-                ].map((line) => (
-                  <li key={line} className="flex items-center gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    </span>
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="w-full py-3 rounded-xl ribbon-banner-red text-white font-extrabold cursor-pointer"
-              >
-                تحميل النسخة المجانية الآن
-              </button>
+                <Download className="w-4 h-4" />
+                <span>أو اضغط للتحميل المباشر</span>
+              </a>
             </div>
           )}
 
@@ -330,13 +241,15 @@ export const Modals: React.FC<ModalsProps> = ({ modal, onClose, onOpenDownload }
                   />
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="px-7 py-2.5 rounded-xl ribbon-banner-red text-white font-extrabold text-sm cursor-pointer"
+              <a
+                href={DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-7 py-2.5 rounded-xl ribbon-banner-red text-white font-extrabold text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all"
               >
-                جرب التطبيق مجاناً لمدة 7 أيام
-              </button>
+                <Download className="w-4 h-4" />
+                <span>جرب التطبيق مجاناً لمدة 7 أيام</span>
+              </a>
             </div>
           )}
         </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Download, Gauge, Package } from 'lucide-react';
 import { BrandLogoMark } from './BrandLogo';
+import { DOWNLOAD_URL } from '../constants';
 
 interface HeroSectionProps {
   onOpenDownload: () => void;
@@ -113,10 +114,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Primary CTA Button + Arrow + QR Code */}
             <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-5">
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="group relative flex items-center gap-3 sm:gap-4 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full ribbon-banner-red hero-button-glow hover:brightness-110 active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              <a
+                href={DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex items-center gap-3 sm:gap-4 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full ribbon-banner-red hero-button-glow hover:brightness-110 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <div className="text-right">
                   <div className="text-base sm:text-xl font-extrabold text-white leading-tight whitespace-nowrap">
@@ -129,7 +131,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-y-0.5 transition-transform">
                   <Download className="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-[2.5]" />
                 </div>
-              </button>
+              </a>
 
               {/* Connecting Arrow */}
               <ArrowLeft className="hidden sm:block w-5 h-5 text-red-300/90 shrink-0" />

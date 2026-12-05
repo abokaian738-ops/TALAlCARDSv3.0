@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { BrandLogoMark } from './BrandLogo';
+import { DOWNLOAD_URL, WHATSAPP_NUMBER } from '../constants';
 
 interface PricingPageProps {
   onBackHome: () => void;
@@ -29,8 +30,6 @@ interface PricingPlan {
   badgeLabel?: string;
   features: string[];
 }
-
-const WHATSAPP_NUMBER = '967778215553';
 
 const PLANS: PricingPlan[] = [
   {
@@ -310,14 +309,15 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl ribbon-banner-red text-white text-sm font-extrabold shrink-0 hover:brightness-110 transition-all cursor-pointer"
+              <a
+                href={DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl ribbon-banner-red text-white text-sm font-extrabold shrink-0 hover:brightness-110 transition-all"
               >
                 <Download className="w-4 h-4" />
                 <span>تحميل التجربة المجانية</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>

@@ -10,6 +10,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import { BrandLogoMark } from './BrandLogo';
+import { DOWNLOAD_URL } from '../constants';
 
 interface WhyChooseAndStatsSectionProps {
   onOpenDownload: () => void;
@@ -142,11 +143,12 @@ export const WhyChooseAndStatsSection: React.FC<WhyChooseAndStatsSectionProps> =
       <div className="relative mt-2">
         <div className="bg-gradient-to-l from-[#02205E] via-[#063A95] to-[#022368] text-white overflow-hidden">
           <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Red CTA Block (Right side in RTL, 4 cols) */}
-            <button
-              type="button"
-              onClick={onOpenDownload}
-              className="lg:col-span-5 ribbon-banner-red px-6 sm:px-8 py-6 flex items-center justify-center lg:justify-start gap-4 text-right hover:brightness-110 transition-all cursor-pointer lg:rounded-tl-[44px] shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            {/* Red CTA Block (Right side in RTL, 5 cols) */}
+            <a
+              href={DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:col-span-5 ribbon-banner-red px-6 sm:px-8 py-6 flex items-center justify-center lg:justify-start gap-4 text-right hover:brightness-110 transition-all lg:rounded-tl-[44px] shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
                 <Rocket className="w-7 h-7 text-white" />
@@ -159,7 +161,7 @@ export const WhyChooseAndStatsSection: React.FC<WhyChooseAndStatsSectionProps> =
                   واستمتع بكل المزايا والخصائص الرائعة خلال الفترة التجريبية
                 </div>
               </div>
-            </button>
+            </a>
 
             {/* 3 Stats Columns (Left side in RTL, 7 cols) */}
             <div className="lg:col-span-7 grid grid-cols-3 divide-x divide-x-reverse divide-white/20 py-4 sm:py-5 px-2 sm:px-6 items-center text-center">

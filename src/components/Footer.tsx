@@ -1,5 +1,6 @@
 import React from 'react';
 import { Globe, MessageCircle, Phone, Send, Youtube } from 'lucide-react';
+import { DOWNLOAD_URL } from '../constants';
 
 interface FooterProps {
   onOpenContact: () => void;
@@ -78,14 +79,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 <MessageCircle className="w-5 h-5" />
               </button>
               {/* Telegram */}
-              <button
-                type="button"
-                onClick={onOpenContact}
-                aria-label="تواصل عبر تيليجرام"
-                className="w-9 h-9 rounded-full bg-[#0088CC] text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform cursor-pointer"
+              <a
+                href={DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="قناة تيليجرام للتحميل"
+                className="w-9 h-9 rounded-full bg-[#0088CC] text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform"
               >
                 <Send className="w-4 h-4" />
-              </button>
+              </a>
               {/* YouTube */}
               <a
                 href="#features"
