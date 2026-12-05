@@ -1,0 +1,6 @@
+{
+  "name": "ABOTALAL CARDS - ابوطلال كارد",
+  "description": "تطبيق متكامل لإدارة راوترات MikroTik ونظام اليوزر منجر والهوتسبوت بكل احترافية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

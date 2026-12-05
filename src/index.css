@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Material elevation & glass utilities matching the design */
+.material-card-elevation {
+  box-shadow:
+    0 4px 16px -2px rgba(4, 34, 96, 0.08),
+    0 2px 6px -1px rgba(4, 34, 96, 0.04);
+}
+
+.dark .material-card-elevation {
+  box-shadow:
+    0 6px 20px -2px rgba(0, 0, 0, 0.45),
+    0 2px 8px -1px rgba(0, 0, 0, 0.3);
+}
+
+.hero-button-glow {
+  box-shadow:
+    0 10px 26px -4px rgba(208, 18, 42, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.phone-shadow {
+  box-shadow:
+    0 25px 50px -12px rgba(2, 16, 48, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.ribbon-banner-blue {
+  background: linear-gradient(135deg, #003A96 0%, #0058D6 55%, #0044B2 100%);
+  box-shadow: 0 6px 18px -4px rgba(0, 68, 178, 0.45);
+}
+
+.ribbon-banner-red {
+  background: linear-gradient(135deg, #B80D24 0%, #E5222C 60%, #C8102E 100%);
+  box-shadow: 0 6px 18px -4px rgba(200, 16, 46, 0.45);
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
